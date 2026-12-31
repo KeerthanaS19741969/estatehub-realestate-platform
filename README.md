@@ -65,6 +65,8 @@ real-estate-platform/
 │   └── src/
 │       └── app/
 ├── backend/
+│   ├── database/
+│   │   └── schema.sql
 │   └── src/
 │       ├── config/
 │       ├── controllers/
@@ -87,11 +89,21 @@ real-estate-platform/
 ### 1. Clone the repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
-cd real-estate-platform
+git clone https://github.com/KeerthanaS19741969/estatehub-realestate-platform.git
+cd estatehub-realestate-platform
 ```
 
-### 2. Backend setup
+### 2. Database Setup
+
+1. Install PostgreSQL.
+2. Create a database named `real_estate_db`.
+3. Open pgAdmin and select the `real_estate_db` database.
+4. Open the Query Tool.
+5. Open and execute the SQL script at `backend/database/schema.sql`.
+
+The schema file creates the required tables, relationships, constraints and indexes. It does not contain the original database records.
+
+### 3. Backend Setup
 
 ```bash
 cd backend
@@ -106,8 +118,6 @@ DATABASE_URL=your_postgresql_connection_string
 JWT_SECRET=your_secret_key
 ```
 
-Configure PostgreSQL and create the required database and tables before starting the backend.
-
 Run:
 
 ```bash
@@ -116,7 +126,7 @@ npx tsx src/server.ts
 
 Backend runs at `http://localhost:3000`.
 
-### 3. Frontend setup
+### 4. Frontend Setup
 
 Open another terminal:
 
@@ -128,7 +138,7 @@ npm run dev -- -p 3001
 
 Frontend runs at `http://localhost:3001`.
 
-### 4. API Documentation
+### 5. API Documentation
 
 Once the backend is running, access Swagger at:
 
