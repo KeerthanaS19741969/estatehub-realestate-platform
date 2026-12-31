@@ -22,20 +22,20 @@ export default function LoginPage() {
         setError("");
 
         try {
-           const response = await fetch(
-    `${API_BASE_URL}/api/auth/login`,
-    {
-        method: "POST",
-        credentials: "include",
-        headers: {
-            "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-            email,
-            password,
-        }),
-    }
-);
+            const response = await fetch(
+                `${API_BASE_URL}/api/auth/login`,
+                {
+                    method: "POST",
+                    credentials: "include",
+                    headers: {
+                        "Content-Type": "application/json",
+                    },
+                    body: JSON.stringify({
+                        email,
+                        password,
+                    }),
+                }
+            );
 
             const data = await response.json();
 
@@ -44,8 +44,6 @@ export default function LoginPage() {
             }
 
             localStorage.setItem("accessToken", data.accessToken);
-            
-
             router.push("/");
         } catch (err) {
             setError(
@@ -57,76 +55,136 @@ export default function LoginPage() {
     }
 
     return (
-        <main className="flex min-h-screen items-center justify-center bg-gray-50 px-4">
-            <div className="w-full max-w-md rounded-xl bg-white p-8 shadow-lg">
-                <h1 className="text-center text-3xl font-bold text-blue-600">
-                    EstateHub
-                </h1>
+        <main className="flex min-h-screen items-center justify-center bg-slate-100 p-4 md:p-8">
+            <div className="grid w-full max-w-5xl overflow-hidden rounded-3xl bg-white shadow-2xl md:min-h-[620px] md:grid-cols-2">
 
-                <h2 className="mt-4 text-center text-2xl font-bold text-gray-800">
-                    Welcome Back
-                </h2>
+                {/* Left Brand Section */}
+                <section className="relative hidden flex-col justify-between overflow-hidden bg-gradient-to-br from-slate-950 via-blue-950 to-blue-700 p-12 text-white md:flex">
+                    <div className="absolute -right-20 -top-20 h-72 w-72 rounded-full bg-cyan-400/10 blur-3xl" />
+                    <div className="absolute -bottom-20 -left-20 h-72 w-72 rounded-full bg-blue-300/10 blur-3xl" />
 
-                <p className="mt-2 text-center text-gray-500">
-                    Login to your account
-                </p>
+                    <Link href="/" className="relative text-3xl font-extrabold">
+                        Estate<span className="text-cyan-300">Hub</span>
+                    </Link>
 
-                <form onSubmit={handleLogin} className="mt-8 space-y-5">
-                    <div>
-                        <label className="mb-2 block font-medium text-gray-700">
-                            Email
-                        </label>
+                    <div className="relative">
+                        <p className="text-sm font-bold uppercase tracking-[0.25em] text-cyan-300">
+                            Find your place
+                        </p>
 
-                        <input
-                            type="email"
-                            value={email}
-                            onChange={(e) => setEmail(e.target.value)}
-                            required
-                            className="w-full rounded-lg border border-gray-300 px-4 py-3 outline-none focus:border-blue-500"
-                            placeholder="Enter your email"
-                        />
+                        <h1 className="mt-5 text-5xl font-extrabold leading-tight">
+                            Your next
+                            <span className="block text-cyan-300">
+                                chapter
+                            </span>
+                            starts here.
+                        </h1>
+
+                        <p className="mt-6 max-w-sm leading-7 text-blue-100">
+                            Discover properties, explore neighbourhoods and
+                            connect with opportunities to find your perfect home.
+                        </p>
                     </div>
 
-                    <div>
-                        <label className="mb-2 block font-medium text-gray-700">
-                            Password
-                        </label>
+                    <p className="relative text-sm text-blue-200">
+                        Find your place. Begin your story.
+                    </p>
+                </section>
 
-                        <input
-                            type="password"
-                            value={password}
-                            onChange={(e) => setPassword(e.target.value)}
-                            required
-                            className="w-full rounded-lg border border-gray-300 px-4 py-3 outline-none focus:border-blue-500"
-                            placeholder="Enter your password"
-                        />
+                {/* Login Form */}
+                <section className="flex items-center justify-center px-6 py-12 sm:px-12">
+                    <div className="w-full max-w-md">
+
+                        <Link
+                            href="/"
+                            className="text-2xl font-extrabold text-slate-900 md:hidden"
+                        >
+                            Estate<span className="text-blue-600">Hub</span>
+                        </Link>
+
+                        <div className="mt-6 md:mt-0">
+                            <p className="text-sm font-bold uppercase tracking-widest text-blue-600">
+                                Welcome back
+                            </p>
+
+                            <h2 className="mt-3 text-3xl font-extrabold text-slate-900">
+                                Login to your account
+                            </h2>
+
+                            <p className="mt-3 text-sm leading-6 text-slate-500">
+                                Enter your credentials to continue exploring EstateHub.
+                            </p>
+                        </div>
+
+                        <form onSubmit={handleLogin} className="mt-9 space-y-6">
+
+                            <div>
+                                <label className="mb-2 block text-sm font-semibold text-slate-700">
+                                    Email Address
+                                </label>
+
+                                <input
+                                    type="email"
+                                    value={email}
+                                    onChange={(e) => setEmail(e.target.value)}
+                                    required
+                                    autoComplete="email"
+                                    placeholder="Enter your email"
+                                    className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-100"
+                                />
+                            </div>
+
+                            <div>
+                                <label className="mb-2 block text-sm font-semibold text-slate-700">
+                                    Password
+                                </label>
+
+                                <input
+                                    type="password"
+                                    value={password}
+                                    onChange={(e) => setPassword(e.target.value)}
+                                    required
+                                    autoComplete="current-password"
+                                    placeholder="Enter your password"
+                                    className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-100"
+                                />
+                            </div>
+
+                            {error && (
+                                <div className="rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-700">
+                                    {error}
+                                </div>
+                            )}
+
+                            <button
+                                type="submit"
+                                disabled={loading}
+                                className="w-full rounded-xl bg-blue-600 py-3.5 font-bold text-white shadow-lg shadow-blue-600/20 transition hover:bg-blue-700 hover:shadow-xl disabled:cursor-not-allowed disabled:bg-slate-400"
+                            >
+                                {loading ? "Logging in..." : "Login to EstateHub →"}
+                            </button>
+                        </form>
+
+                        <div className="mt-8 border-t border-slate-100 pt-6 text-center">
+                            <p className="text-sm text-slate-600">
+                                Don't have an account?{" "}
+                                <Link
+                                    href="/register"
+                                    className="font-bold text-blue-600 hover:text-blue-700 hover:underline"
+                                >
+                                    Create an account
+                                </Link>
+                            </p>
+
+                            <Link
+                                href="/"
+                                className="mt-5 inline-block text-sm font-medium text-slate-400 transition hover:text-blue-600"
+                            >
+                                ← Back to Home
+                            </Link>
+                        </div>
                     </div>
-
-                    {error && (
-                        <p className="text-sm text-red-600">{error}</p>
-                    )}
-
-                    <button
-                        type="submit"
-                        disabled={loading}
-                        className="w-full rounded-lg bg-blue-600 py-3 font-semibold text-white hover:bg-blue-700 disabled:bg-gray-400"
-                    >
-                        {loading ? "Logging in..." : "Login"}
-                    </button>
-                </form>
-
-                <p className="mt-6 text-center text-gray-600">
-                    Don't have an account?{" "}
-                    <Link href="/register" className="font-semibold text-blue-600 hover:underline">
-                        Register
-                    </Link>
-                </p>
-
-                <p className="mt-4 text-center">
-                    <Link href="/" className="text-sm text-gray-500 hover:underline">
-                        Back to Home
-                    </Link>
-                </p>
+                </section>
             </div>
         </main>
     );
